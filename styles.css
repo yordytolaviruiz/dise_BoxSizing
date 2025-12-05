@@ -1,0 +1,590 @@
+/* Box-Sizing Comparison - Styles Futurista */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Exo 2', sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #0a0e17 0%, #121828 100%);
+    min-height: 100vh;
+    color: #e0f7ff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(0, 102, 255, 0.15) 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(0, 243, 255, 0.15) 0%, transparent 25%);
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+    opacity: 0.3;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', monospace;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+h1 {
+    text-align: center;
+    color: #00f3ff;
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+    background: linear-gradient(90deg, #00f3ff, #0066ff, #9d4edd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00f3ff, #0066ff, transparent);
+    border-radius: 2px;
+}
+
+.intro {
+    text-align: center;
+    color: #88d3ff;
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    text-shadow: 0 0 10px rgba(136, 211, 255, 0.3);
+}
+
+code {
+    background: rgba(0, 243, 255, 0.1);
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #00ff87;
+    font-family: 'Courier New', monospace;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.box-wrapper {
+    background: rgba(16, 24, 39, 0.85);
+    padding: 2.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    box-shadow: 
+        0 10px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(0, 102, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.box-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(0, 243, 255, 0.3);
+}
+
+.box-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00f3ff, #0066ff, transparent);
+}
+
+.box-wrapper h2 {
+    margin: 0 0 1.5rem 0;
+    font-size: 1.4rem;
+    color: #e0f7ff;
+    position: relative;
+    padding-left: 0.5rem;
+}
+
+.box-wrapper h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, #ff2e63, transparent);
+}
+
+.box-wrapper:first-child h2::before {
+    background: linear-gradient(to bottom, #ff2e63, transparent);
+}
+
+.box-wrapper:last-child h2::before {
+    background: linear-gradient(to bottom, #00ff87, transparent);
+}
+
+/* LAS DOS CAJAS - MISMO CÓDIGO CSS */
+.box {
+    width: 200px;
+    padding: 20px;
+    background-color: rgba(30, 41, 59, 0.8);
+    margin: 0 auto 1.5rem;
+    min-height: 120px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.box:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+}
+
+.box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00f3ff, transparent);
+}
+
+/* ÚNICA DIFERENCIA: box-sizing */
+.content-box {
+    box-sizing: content-box;
+    border: 10px solid #ff2e63;
+    box-shadow: 0 0 15px rgba(255, 46, 99, 0.3);
+}
+
+.border-box {
+    box-sizing: border-box;
+    border: 10px solid #00ff87;
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.3);
+}
+
+.box p {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+    color: #e0f7ff;
+}
+
+.box p strong {
+    color: #00f3ff;
+    font-weight: 600;
+}
+
+.box .result {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: #ff2e63;
+    font-weight: 600;
+    text-shadow: 0 0 10px rgba(255, 46, 99, 0.3);
+    font-family: 'Orbitron', monospace;
+}
+
+.border-box .result {
+    color: #00ff87;
+    text-shadow: 0 0 10px rgba(0, 255, 135, 0.3);
+}
+
+.calculation {
+    background: rgba(30, 41, 59, 0.6);
+    padding: 1.2rem;
+    border-radius: 8px;
+    border-left: 4px solid #0066ff;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+}
+
+.calculation p {
+    margin: 0 0 0.8rem 0;
+    font-weight: 600;
+    color: #00f3ff;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+}
+
+.calculation code {
+    display: block;
+    background: rgba(16, 24, 39, 0.8);
+    padding: 1.2rem;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    line-height: 1.8;
+    color: #88d3ff;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.calculation strong {
+    color: #00ff87;
+    font-size: 1.1em;
+}
+
+.explanation,
+.best-practice,
+.interactive-demo {
+    background: rgba(16, 24, 39, 0.85);
+    padding: 2.5rem;
+    border-radius: 16px;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(0, 102, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+.explanation::before,
+.best-practice::before,
+.interactive-demo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00f3ff, #0066ff, transparent);
+}
+
+.explanation h2,
+.best-practice h2,
+.interactive-demo h2 {
+    color: #00f3ff;
+    margin: 0 0 1.5rem 0;
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.benefit {
+    padding: 1.5rem;
+    background: rgba(30, 41, 59, 0.6);
+    border-radius: 10px;
+    border-left: 4px solid #00ff87;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.benefit:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 255, 135, 0.2);
+}
+
+.benefit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff87, transparent);
+}
+
+.benefit h3 {
+    margin: 0 0 0.8rem 0;
+    color: #00ff87;
+    font-size: 1.1rem;
+    font-family: 'Orbitron', monospace;
+}
+
+.benefit p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #88d3ff;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+.best-practice pre {
+    background: rgba(10, 14, 23, 0.9);
+    color: #e0f7ff;
+    padding: 1.8rem;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    box-shadow: 
+        inset 0 0 25px rgba(0, 243, 255, 0.05),
+        0 4px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.best-practice pre::before {
+    content: 'CSS';
+    position: absolute;
+    top: -10px;
+    left: 1rem;
+    background: #00f3ff;
+    color: #0a0e17;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-family: 'Orbitron', monospace;
+    font-weight: 600;
+}
+
+.best-practice pre code {
+    background: none;
+    color: #00ff87;
+    font-size: 1rem;
+    line-height: 1.6;
+    border: none;
+    padding: 0;
+}
+
+.tip {
+    background: rgba(0, 102, 255, 0.15);
+    padding: 1.2rem;
+    border-radius: 8px;
+    border-left: 4px solid #0066ff;
+    margin: 1.5rem 0 0 0;
+    border: 1px solid rgba(0, 102, 255, 0.3);
+}
+
+.tip strong {
+    color: #00f3ff;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+.controls label {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-weight: 600;
+    color: #e0f7ff;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.95rem;
+}
+
+.controls input[type="range"] {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(0, 243, 255, 0.3);
+    outline: none;
+    /*-webkit-appearance: none;*/
+}
+
+.controls input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #00f3ff;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    border: 2px solid white;
+}
+
+.controls input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #00f3ff;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    border: 2px solid white;
+}
+
+.controls span {
+    display: inline-block;
+    min-width: 70px;
+    color: #00f3ff;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
+}
+
+.demo-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem;
+}
+
+.demo-box {
+    box-sizing: content-box;
+    width: 200px;
+    padding: 20px;
+    border: 10px solid #ff2e63;
+    background-color: rgba(255, 46, 99, 0.1);
+    margin: 0 auto;
+    text-align: center;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+}
+
+.demo-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 46, 99, 0.4);
+}
+
+.demo-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff2e63, transparent);
+}
+
+.demo-box p {
+    margin: 0.5rem 0;
+    font-weight: 600;
+    font-family: 'Orbitron', monospace;
+    color: #e0f7ff;
+}
+
+.demo-box p:first-child {
+    color: #ff2e63;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px rgba(255, 46, 99, 0.3);
+}
+
+.demo-border-box {
+    box-sizing: border-box;
+    border-color: #00ff87;
+    background-color: rgba(0, 255, 135, 0.1);
+}
+
+.demo-border-box::before {
+    background: linear-gradient(90deg, transparent, #00ff87, transparent);
+}
+
+.demo-border-box p:first-child {
+    color: #00ff87;
+    text-shadow: 0 0 10px rgba(0, 255, 135, 0.3);
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    .comparison-grid,
+    .demo-boxes {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .box {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .demo-box {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .controls label {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .controls input[type="range"] {
+        width: 100%;
+    }
+}
+
+/* Animación de brillo sutil */
+@keyframes subtle-glow {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(0, 243, 255, 0.5);
+    }
+}
+
+.box-wrapper:first-child {
+    animation: subtle-glow 3s infinite alternate;
+}
+
+/* Indicador visual para border-box */
+.box-wrapper:last-child {
+    border: 1px solid rgba(0, 255, 135, 0.3);
+}
+
+.box-wrapper:last-child::before {
+    background: linear-gradient(90deg, transparent, #00ff87, #00c9ff, transparent);
+}
+
+/* Efecto de partículas en los títulos */
+h1 span, h2 span {
+    position: relative;
+}
+
+h1 span::after, h2 span::after {
+    content: '✨';
+    position: absolute;
+    top: -5px;
+    right: -25px;
+    font-size: 0.8em;
+    opacity: 0.7;
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
